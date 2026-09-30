@@ -46,7 +46,7 @@ Printed to terminal as it generates
 
 **Link deduplication** — All scraped links are deduplicated while preserving order, so the LLM doesn't see the same URL listed ten times.
 
-**Content truncation** — Final prompt is capped at 5,000 characters to stay within model limits while still capturing the most important content from the top of each page.
+**Content truncation** — Final prompt is capped at 25,000 characters to balance rich multi-page context with fast inference.
 
 ---
 
@@ -55,7 +55,7 @@ Printed to terminal as it generates
 | Tool | Purpose |
 |---|---|
 | Python | Core language |
-| Groq API + llama-3.3-70b | Ultra-fast LLM inference |
+| Groq API (`openai/gpt-oss-120b`) | Ultra-fast LLM inference |
 | OpenAI SDK | API client (pointed at Groq) |
 | BeautifulSoup4 | HTML parsing and link extraction |
 | python-dotenv | Secure API key loading from .env |

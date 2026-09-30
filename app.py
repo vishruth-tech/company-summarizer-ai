@@ -8,11 +8,14 @@ load_dotenv()
 
 # -----------------------------
 # CONFIG
-# -----------------------------
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "openai/gpt-oss-120b"
 BASE_URL = "https://api.groq.com/openai/v1"
 
-client = OpenAI(base_url=BASE_URL, api_key=os.getenv("GROQ_API_KEY"))
+api_key = os.getenv("GROQ_API_KEY")
+if not api_key:
+    raise ValueError("GROQ_API_KEY environment variable is not set. Please add it to your .env file.")
+
+client = OpenAI(base_url=BASE_URL, api_key=api_key)
 
 # -----------------------------
 # PROMPTS
@@ -105,7 +108,7 @@ use this information to build a short brochure of the company in markdown withou
 
 """
     user_prompt += fetch_all_content(url)
-    user_prompt = user_prompt[:5_000]  # Truncate if more than 5,000 characters
+    user_prompt = user_prompt[:25_000]  # Allow up to 25,000 characters for rich multi-page context
     return user_prompt
 
 
